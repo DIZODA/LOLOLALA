@@ -1,0 +1,7 @@
+Пришёл T19 (приёмщик блокирует только по правимым файлам, продолжение из кэша). Порядок:
+1. Останови текущий супервизор нарезки, дождись завершения процессов. trip-slice-output-v2 НЕ трогать — это кэш.
+2. sha256 нового архива = d7f88352a1aaa98614042b3d17256a7e7aa53f6a7112f5c4c053ef415d5284ed. Распакуй в новый каталог trip-slice-t19 (старый trip-slice не удалять).
+3. Подключи к новому каталогу свою обёртку/шлюз так же, как к старому (маппинг ID GigaChat, max_tokens 65536, reasoning none для _base, подрезка lessons _base, таймауты, ретраи). Код пакета не правь.
+4. export SLICE_AUTHOR_MODEL=deepseek-flash SLICE_ACCEPT_MODEL=GigaChat4-708B-A41B
+5. Сначала быстрая проверка: bash ./run-slice.sh --data "$SLICE_DATA" --out "$SLICE_OUT" --review-only   (SLICE_OUT = прежний trip-slice-output-v2). Пришли мне сводку review-only (.md): сколько скиллов принято, блокирующие дефекты по скиллам, сколько canon_notes.
+6. Продолжение запускать только после моего ок.
